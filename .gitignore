@@ -1,0 +1,12 @@
+# Per-program folders hold target data, evidence and session tokens.
+# Never commit them.
+programs/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Personal Claude Code settings, MCP registration and environment files
+**/.claude/settings.local.json
+.mcp.json
+.env

@@ -1,0 +1,36 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|WebFetch|mcp__.*)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/scope_guard.py\""
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "mcp__burp__get_proxy_http_history_regex",
+      "mcp__burp__url_decode",
+      "mcp__burp__base64_decode"
+    ],
+    "deny": [
+      "Bash(nuclei *)",
+      "Bash(sqlmap *)",
+      "Bash(nmap *)",
+      "Bash(masscan *)",
+      "Bash(naabu *)",
+      "Bash(nikto *)",
+      "Bash(wpscan *)",
+      "Bash(hydra *)",
+      "Bash(dirsearch *)",
+      "Bash(gobuster *)",
+      "Bash(feroxbuster *)",
+      "Bash(ffuf *)"
+    ]
+  }
+}

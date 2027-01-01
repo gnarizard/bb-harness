@@ -1,0 +1,47 @@
+# allow_infra.txt -- hosts the scope guard ALLOWS that are NOT program assets.
+# This file is maintained by hand. scope.py never overwrites it.
+#
+# Format: one entry per line.
+#   host          exact hostname
+#   *.root        any subdomain of root (not the root itself)
+#   IP or CIDR    e.g. 127.0.0.1 or 10.0.0.0/8
+# Anything after "#" is a comment.
+#
+# These hosts are never recon TARGETS: scope_guard --filter drops them.
+# They only stop the hook from blocking legitimate support traffic.
+
+# --- Local machine (Burp proxy / Burp MCP server) -------------------------
+localhost
+127.0.0.1
+::1
+
+# --- Out-of-band callback domains (blind SSRF/XSS proof) -------------------
+# Burp Collaborator:
+*.oastify.com
+*.burpcollaborator.net
+# interactsh public servers (ProjectDiscovery):
+*.oast.fun
+*.oast.pro
+*.oast.live
+*.oast.site
+*.oast.online
+*.oast.me
+
+# --- Passive data sources used by recon ------------------------------------
+web.archive.org
+crt.sh
+
+# --- Reference documentation (reading only) --------------------------------
+portswigger.net
+owasp.org
+cheatsheetseries.owasp.org
+cwe.mitre.org
+nvd.nist.gov
+
+# --- Bug bounty platforms (policy pages and docs) --------------------------
+# Uncomment the ones this program uses:
+# hackerone.com
+# docs.hackerone.com
+# bugcrowd.com
+# intigriti.com
+# yeswehack.com
